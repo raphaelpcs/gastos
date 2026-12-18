@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3864">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gastos">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>Gastos</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#182338;--mut:#5c6779;--pri:#1f3864;--acc:#b3762a;--ok:#2f7d5b;--bad:#b3392a;--line:#e0e5ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--pri);color:#fff;padding:14px 16px calc(10px);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:17px;font-weight:600}
+select,input,button{font:inherit}
+select{width:100%;margin-top:8px;padding:9px;border-radius:10px;border:0;background:#ffffff22;color:#fff}
+select option{color:#000}
+main{padding:12px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.big{font-size:30px;font-weight:700;letter-spacing:-.5px}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cat{padding:10px 0;border-top:1px solid var(--line)}
+.cat:first-child{border-top:0}
+.bar{height:6px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.w{background:var(--acc)}.bar i.x{background:var(--bad)}
+.pp{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:2px}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer}
+button.s{background:var(--line);color:var(--ink)}
+button.ok{background:var(--ok)}
+.chip{display:inline-block;padding:8px 12px;border-radius:20px;background:#e7edf6;color:var(--pri);font-weight:600;margin:4px 6px 0 0;border:1px solid #c9d6ea}
+.chip.sug{background:var(--ok);color:#fff;border-color:var(--ok)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:12px 4px;font-size:12px}
+nav button.on{color:var(--pri);box-shadow:inset 0 2px 0 var(--pri)}
+input[type=number]{width:110px;padding:8px;border:1px solid var(--line);border-radius:8px;text-align:right}
+.badge{background:var(--acc);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px}
+#login{text-align:center;padding:60px 20px}
+#msg{position:fixed;left:12px;right:12px;bottom:76px;background:#182338;color:#fff;padding:10px 14px;border-radius:12px;display:none;z-index:9}
+.sel{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;margin-top:8px;color:var(--ink);background:#fff}
+</style>
+</head>
+<body>
+<header><h1>💳 Gastos <span id="who" class="mut" style="color:#ffffffaa;font-weight:400"></span></h1><select id="fat" hidden></select></header>
+<main id="app"><div id="login"><p class="mut">Entre com a conta Google que tem acesso à planilha.</p><button id="btnLogin">Entrar com Google</button></div></main>
+<nav id="nav" hidden>
+  <button data-t="painel" class="on">📊 Fatura</button>
+  <button data-t="fila">❓ Classificar<span id="nfila" class="badge" hidden></span></button>
+  <button data-t="esc">🏢 Escritório</button>
+  <button data-t="cfg">⚙️ Tetos</button>
+</nav>
+<div id="msg"></div>
+<script src="config.js"></script>
+<script src="logic.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="app.js"></script>
+</body>
+</html>
